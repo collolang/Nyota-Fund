@@ -1,0 +1,146 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --kenya-black: #1a1a1a;
+  --kenya-red: #be0000;
+  --kenya-green: #006400;
+  --brand-green: #16a34a;
+  --brand-green-dark: #15803d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  font-family: 'DM Sans', sans-serif;
+  background: #f8faf8;
+  color: #1a1a1a;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Sora', sans-serif;
+}
+
+/* Kenya flag gradient */
+.kenya-gradient {
+  background: linear-gradient(90deg, #1a1a1a 0%, #1a1a1a 33%, #be0000 33%, #be0000 66%, #006400 66%, #006400 100%);
+}
+
+.kenya-gradient-v {
+  background: linear-gradient(180deg, #1a1a1a 0%, #1a1a1a 33%, #be0000 33%, #be0000 66%, #006400 66%, #006400 100%);
+}
+
+/* Brand gradient button */
+.btn-brand {
+  background: linear-gradient(135deg, #1a1a1a 0%, #be0000 50%, #006400 100%);
+  color: white;
+  font-family: 'Sora', sans-serif;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+}
+.btn-brand:hover { opacity: 0.92; }
+.btn-brand:active { transform: scale(0.98); }
+.btn-brand:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Loan card */
+.loan-card {
+  border: 2px solid transparent;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+.loan-card:hover {
+  border-color: var(--brand-green);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(22, 163, 74, 0.12);
+}
+.loan-card.selected {
+  border-color: var(--brand-green);
+  background: #f0fdf4;
+}
+
+/* Ticker animation */
+.ticker-wrap {
+  overflow: hidden;
+  white-space: nowrap;
+}
+.ticker-content {
+  display: inline-block;
+  animation: ticker 30s linear infinite;
+}
+
+@keyframes ticker {
+  from { transform: translateX(100vw); }
+  to   { transform: translateX(-100%); }
+}
+
+/* Fade slide in */
+.animate-in {
+  animation: slideUp 0.35s ease both;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Input focus */
+.input-field {
+  width: 100%;
+  padding: 14px 16px;
+  background: #f3f4f6;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  transition: border-color 0.2s, background 0.2s;
+  outline: none;
+}
+.input-field:focus {
+  background: white;
+  border-color: var(--brand-green);
+}
+
+/* Modal overlay */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 50;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.modal-sheet {
+  width: 100%;
+  max-width: 480px;
+  background: white;
+  border-radius: 24px 24px 0 0;
+  padding: 24px;
+  animation: sheetUp 0.3s ease;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+@keyframes sheetUp {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 4px; }
